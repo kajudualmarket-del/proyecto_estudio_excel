@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pandas
+openpyxl
+mysql-connector-python
+python-dotenv
+cryptography
+passlib==1.7.4         
+bcrypt==4.1.2          
+python-jose[cryptography]==3.5.0  
+python-multipart
+pymysql
+numpy

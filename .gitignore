@@ -1,0 +1,21 @@
+# Ignorar archivos y carpetas de Python/FastAPI
+__pycache__/
+*.pyc
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Ignorar archivos de Docker y caché
+.env
+db/
+*.db
+!db/.gitkeep # Si tienes un archivo dummy en db/ que quieres mantener
+
+# Ignorar la carpeta de módulos de frontend (si usas npm)
+node_modules/
+
+# Ignorar la carpeta de base de datos MySQL (si se crea localmente)
+data/
+
+# Ignorar logs de Docker
+*.log

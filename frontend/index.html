@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Estudio Excel</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    
+    <header>
+        <div class="header-content">
+            <span class="logo">Estudio Excel</span>
+            <nav>
+                <span id="user-display" style="margin-right: 20px;"></span>
+                <button id="logout-btn" class="btn small danger">Cerrar Sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="card upload-section">
+            <h2>Carga de Datos de Excel</h2>
+            <p>Sube tu archivo de estudio con las columnas: Tema, Tiempo dedicado, Qué se aprendió, Enlaces, Sustentación.</p>
+            
+            <form id="upload-form">
+                <input type="file" id="excel-file-input" accept=".xlsx, .xls" required>
+                <button type="submit" class="btn primary">Cargar y Procesar</button>
+            </form>
+
+            <div id="upload-alert" class="alert info" style="display:none;"></div>
+            <div id="progress-container" style="display: none; margin-top: 15px;">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="upload-progress" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card data-section">
+            <h2>Mis Registros de Estudio</h2>
+            <table id="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tema</th>
+                        <th>Tiempo Dedicado</th>
+                        <th>Qué se Aprendió</th>
+                        <th>Subido Por</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <p id="no-data-msg" style="text-align: center; margin-top: 20px; display: none;">
+                No has subido ningún registro aún.
+            </p>
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Editar Registro</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <label>Tema</label>
+                <input type="text" id="edit-tema" required>
+                <label>Tiempo dedicado</label>
+                <input type="text" id="edit-tiempo" required>
+                <label>Qué se aprendió</label>
+                <textarea id="edit-aprendizaje" required></textarea>
+                <label>Enlaces</label>
+                <input type="text" id="edit-enlaces">
+                <label>Sustentación</label>
+                <input type="text" id="edit-sustentacion">
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn primary">Guardar Cambios</button>
+                    <button type="button" class="btn danger" id="close-modal-btn">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>

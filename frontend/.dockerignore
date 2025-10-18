@@ -1,0 +1,8 @@
+# frontend/.dockerignore
+# Directorios y archivos de desarrollo
+node_modules/
+.env
+.gitignore
+Dockerfile
+docker-compose.yml
+README.md

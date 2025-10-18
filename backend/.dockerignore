@@ -1,0 +1,17 @@
+# backend/.dockerignore
+# Directorios de Python
+__pycache__
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+
+# Archivos específicos de entornos
+.env
+.gitignore
+Dockerfile
+docker-compose.yml
+README.md
+
+# Directorio de módulos de desarrollo
+# node_modules/ # Si usaras Node en el backend

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Estudio - Login/Registro</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-radial"></div>
+
+    <div class="container">
+        <div class="card glass-effect" id="auth-card">
+            <h1>Bienvenido a Estudio Excel</h1>
+            <p id="auth-message">Inicia sesión para acceder a tu gestor de datos.</p>
+
+            <form id="login-form">
+                <input type="text" id="login-email" placeholder="Usuario" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn primary">Iniciar Sesión</button>
+            </form>
+
+            <form id="register-form" style="display:none;">
+                <input type="text" id="register-email" placeholder="Usuario" required>
+                <input type="password" id="register-password" placeholder="Contraseña" required>
+                <input type="password" id="register-confirm-password" placeholder="Confirmar Contraseña" required>
+                <button type="submit" class="btn secondary">Registrarme</button>
+                <a href="#" id="switch-to-login-from-register" class="link-switch back-link">Atrás (Volver al Login)</a>
+            </form>
+            
+            <p class="switch-mode">
+                ¿No tienes cuenta? 
+                <a href="#" id="switch-to-register" class="link-switch">Regístrate aquí</a>
+            </p>
+            <p class="switch-mode" style="display:none;">
+                ¿Ya tienes cuenta? 
+                <a href="#" id="switch-to-login" class="link-switch">Inicia Sesión</a>
+            </p>
+
+            <div id="error-alert" class="alert error" style="display:none;"></div>
+            <div id="success-alert" class="alert success" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>

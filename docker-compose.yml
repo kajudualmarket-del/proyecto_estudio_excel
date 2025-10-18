@@ -1,0 +1,57 @@
+services:
+  db:
+    image: mysql/mysql-server:8.0
+    container_name: estudio_mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - estudio_db_data:/var/lib/mysql
+    ports:
+      - "${DB_PORT}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${MYSQL_USER}", "-p${MYSQL_PASSWORD}"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    restart: always
+
+  backend:
+    build: ./backend
+    container_name: estudio_fastapi_backend
+    environment:
+      # Pasa las mismas variables para que el backend pueda construir la URL de conexión
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      DB_HOST: db
+      DB_PORT_INTERNAL: 3306
+    ports:
+      - "${BACKEND_PORT}:8000"
+    # Asegura que la DB esté lista antes de intentar conectar
+    depends_on:
+      db:
+        condition: service_healthy
+    # CORRECCIÓN CLAVE: Usamos 'cd /app/app' para que Python encuentre los módulos internos
+    command: >
+      /bin/sh -c "
+      echo 'Esperando a la base de datos (db:3306)...';
+      while ! nc -z db 3306; do sleep 1; done;
+      echo 'Base de datos disponible. Ejecutando init_db.py y luego uvicorn.';
+      cd /app/app && python init_db.py && cd /app && uvicorn app.main:app --host 0.0.0.0 --port 8000
+      "
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: estudio_nginx_frontend
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  estudio_db_data:
